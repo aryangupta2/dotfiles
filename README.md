@@ -16,7 +16,7 @@ Run with no arguments, `bootstrap.sh` is interactive:
 
 1. Shows what's already set up on this Mac (Homebrew, stow, Oh My Zsh, default shell, which packages are linked).
 2. Lets you pick steps: Homebrew + Brewfile, Oh My Zsh, default shell, stow.
-3. Lets you pick individual Brewfile entries (CLI tools, apps, editor extensions). Only the chosen ones are installed, via a temporary Brewfile; the committed `Brewfile` is never edited.
+3. Lets you pick individual Brewfile entries (CLI tools, apps, editor extensions). Only the chosen ones are installed, via a temporary Brewfile; the committed `Brewfile` is never edited. `stow` isn't listed: it's always installed because linking the dotfiles depends on it.
 4. Lets you pick which stow packages to link.
 5. Shows the plan and asks: proceed, dry run, or cancel. After a dry run it offers to run for real.
 

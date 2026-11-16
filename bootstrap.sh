@@ -477,8 +477,15 @@ pick_brewfile_entries() {
   local -a items
 
   parse_brewfile
+  # GNU stow links the dotfiles, so it's always installed and never offered.
   BREW_SELECTED=()
-  for i in "${!BREW_LINES[@]}"; do BREW_SELECTED+=(0); done
+  for i in "${!BREW_LINES[@]}"; do
+    if [[ "${BREW_KINDS[i]}" == brew && "${BREW_NAMES[i]}" == stow ]]; then
+      BREW_SELECTED+=(1)
+    else
+      BREW_SELECTED+=(0)
+    fi
+  done
 
   for kind in brew cask vscode; do
     case "$kind" in
@@ -489,7 +496,7 @@ pick_brewfile_entries() {
 
     items=()
     for i in "${!BREW_LINES[@]}"; do
-      if [[ "${BREW_KINDS[i]}" == "$kind" ]]; then
+      if [[ "${BREW_KINDS[i]}" == "$kind" ]] && (( !BREW_SELECTED[i] )); then
         items+=("${BREW_NAMES[i]}"$'\t'"${BREW_DESCS[i]}")
       fi
     done
@@ -505,18 +512,6 @@ pick_brewfile_entries() {
         fi
       done
     done
-  done
-}
-
-# Stowing needs GNU stow, so keep it selected when it isn't installed yet.
-require_stow_formula() {
-  local i
-
-  for i in "${!BREW_LINES[@]}"; do
-    if [[ "${BREW_KINDS[i]}" == brew && "${BREW_NAMES[i]}" == stow ]] && (( !BREW_SELECTED[i] )); then
-      warn "Keeping stow selected: it is needed for the stow step"
-      BREW_SELECTED[i]=1
-    fi
   done
 }
 
@@ -865,9 +860,6 @@ interactive_setup() {
   fi
 
   if (( RUN_BREW )); then
-    if (( RUN_STOW )) && ! command -v stow &>/dev/null; then
-      require_stow_formula
-    fi
     write_selected_brewfile
   fi
 
