@@ -1,7 +1,8 @@
 [user]
 	name = Aryan Gupta
-	email = ary.guptag@gmail.com
 [init]
 	defaultBranch = main
 [push]
 	autoSetupRemote = true
+[include]
+	path = ~/.gitconfig.local
