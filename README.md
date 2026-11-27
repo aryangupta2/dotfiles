@@ -34,7 +34,7 @@ Re-running `./bootstrap.sh` is safe: it restows packages and reconciles the Brew
 ├── Brewfile          # Homebrew formulae and casks
 ├── zsh/              # ~/.zshrc, ~/.p10k.zsh
 ├── git/              # ~/.gitconfig
-├── config/           # ~/.config/{alacritty,gh}
+├── config/           # ~/.config/alacritty
 ├── cursor/           # ~/.cursor/* and ~/Library/Application Support/Cursor/User/*
 └── agents/           # ~/.agents/skills/* and .skill-lock.json
 ```
@@ -50,7 +50,7 @@ Each top-level folder in the repo is a **stow package**. Everything after the pa
 | Repo path | Symlink at |
 |-----------|------------|
 | `zsh/.zshrc` | `~/.zshrc` |
-| `config/.config/gh/config.yml` | `~/.config/gh/config.yml` |
+| `config/.config/alacritty/alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `cursor/.cursor/rules/foo.mdc` | `~/.cursor/rules/foo.mdc` |
 | `cursor/.cursor/mcp.json` | `~/.cursor/mcp.json` |
 | `cursor/Library/Application Support/Cursor/User/settings.json` | `~/Library/Application Support/Cursor/User/settings.json` |

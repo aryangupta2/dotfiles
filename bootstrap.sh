@@ -336,7 +336,7 @@ Options:
 Packages (default: all):
   zsh     ~/.zshrc, ~/.p10k.zsh
   git     ~/.gitconfig
-  config  ~/.config/{alacritty,gh}
+  config  ~/.config/alacritty
   cursor  ~/.cursor/rules/* and Cursor User settings
   agents  ~/.agents/skills/* and .skill-lock.json
 
@@ -805,7 +805,7 @@ pkg_desc() {
   case "$1" in
     zsh)    printf '%s' "~/.zshrc, ~/.p10k.zsh" ;;
     git)    printf '%s' "~/.gitconfig" ;;
-    config) printf '%s' "~/.config/{alacritty,gh}" ;;
+    config) printf '%s' "~/.config/alacritty" ;;
     cursor) printf '%s' "~/.cursor/rules/* and Cursor User settings" ;;
     agents) printf '%s' "~/.agents/skills/* and .skill-lock.json" ;;
   esac
