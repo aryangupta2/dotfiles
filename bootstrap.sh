@@ -748,12 +748,8 @@ print_summary() {
   3. GitHub CLI auth: run `gh auth login` (creates ~/.config/gh/hosts.yml locally).
   4. Optional: uv (shell sources ~/.local/bin/env only if present):
        curl -LsSf https://astral.sh/uv/install.sh | sh
-  5. Install apps not managed by Homebrew:
-     - Cursor — download from https://cursor.com; sign in and install extensions
-     - DaVinci Resolve
-     - LockDown Browser
-  6. App licenses / sign-in for installed apps as needed.
-  7. Powerlevel10k: run `p10k configure` only if you want to regenerate the prompt
+  5. App licenses / sign-in for installed apps as needed.
+  6. Powerlevel10k: run `p10k configure` only if you want to regenerate the prompt
      (a committed ~/.p10k.zsh is already stowed).
 
   Re-run safely:
