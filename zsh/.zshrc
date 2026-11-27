@@ -8,6 +8,9 @@ fi
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
+# Homebrew (Apple Silicon) — before compinit so Homebrew completions are on fpath.
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
@@ -138,4 +141,5 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)" && alias cd="z"
 alias python="python3"
 alias pip="pip3"
 
-
+export HOMEBREW_AUTO_UPDATE_SECS=86400
+alias brewup='brew update && brew upgrade && brew cleanup'
