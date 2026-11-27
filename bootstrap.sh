@@ -32,6 +32,7 @@ INSTALL_STOW=0
 BREWFILE="${DOTFILES_DIR}/Brewfile"
 BREWFILE_TO_INSTALL="$BREWFILE"
 BREW_TAPS=()
+BREW_TAP_NAMES=()
 BREW_LINES=()
 BREW_KINDS=()
 BREW_NAMES=()
@@ -449,7 +450,7 @@ install_brewfile() {
 parse_brewfile() {
   local line comment="" name
 
-  BREW_TAPS=() BREW_LINES=() BREW_KINDS=() BREW_NAMES=() BREW_DESCS=()
+  BREW_TAPS=() BREW_TAP_NAMES=() BREW_LINES=() BREW_KINDS=() BREW_NAMES=() BREW_DESCS=()
   while IFS= read -r line || [[ -n "$line" ]]; do
     case "$line" in
       '#'*)
@@ -458,7 +459,9 @@ parse_brewfile() {
         continue
         ;;
       tap\ *)
+        name="${line#*\"}"
         BREW_TAPS+=("$line")
+        BREW_TAP_NAMES+=("${name%%\"*}")
         ;;
       brew\ *|cask\ *|vscode\ *)
         name="${line#*\"}"
@@ -515,15 +518,32 @@ pick_brewfile_entries() {
   done
 }
 
+tap_is_used() {
+  local tap="$1" i
+  for i in "${!BREW_LINES[@]}"; do
+    if (( BREW_SELECTED[i] )) && [[ "${BREW_NAMES[i]}" == "${tap}/"* ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
 write_selected_brewfile() {
-  local i
+  local i all_taps_used=1
 
   BREW_PICK_COUNT=0
   for i in "${!BREW_SELECTED[@]}"; do
     BREW_PICK_COUNT=$((BREW_PICK_COUNT + BREW_SELECTED[i]))
   done
 
-  if (( BREW_PICK_COUNT == ${#BREW_LINES[@]} )); then
+  for i in "${!BREW_TAP_NAMES[@]}"; do
+    if ! tap_is_used "${BREW_TAP_NAMES[i]}"; then
+      all_taps_used=0
+      break
+    fi
+  done
+
+  if (( BREW_PICK_COUNT == ${#BREW_LINES[@]} && all_taps_used )); then
     BREWFILE_TO_INSTALL="$BREWFILE"
     return
   fi
@@ -531,7 +551,11 @@ write_selected_brewfile() {
   TMP_BREWFILE="$(mktemp -t dotfiles-Brewfile)"
   BREWFILE_TO_INSTALL="$TMP_BREWFILE"
   {
-    if (( ${#BREW_TAPS[@]} )); then printf '%s\n' "${BREW_TAPS[@]}"; fi
+    for i in "${!BREW_TAPS[@]}"; do
+      if tap_is_used "${BREW_TAP_NAMES[i]}"; then
+        printf '%s\n' "${BREW_TAPS[i]}"
+      fi
+    done
     for i in "${!BREW_LINES[@]}"; do
       if (( BREW_SELECTED[i] )); then printf '%s\n' "${BREW_LINES[i]}"; fi
     done
